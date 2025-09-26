@@ -1,0 +1,358 @@
+    <title>Guia Interativo para Artigos Acadêmicos com IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .nav-link.active {
+            background-color: #059669; /* emerald-600 */
+            color: white;
+            font-weight: 600;
+        }
+        .gemini-output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #334155;
+        }
+        .gemini-button {
+            background-color: #059669; /* emerald-600 */
+        }
+        .gemini-button:hover {
+            background-color: #047857; /* emerald-700 */
+        }
+        /* For the process flow diagram */
+        .step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 40px;
+            font-size: 2rem;
+            color: #64748b; /* slate-500 */
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="py-8 text-center">
+            <h1 class="text-4xl font-bold tracking-tight text-slate-900">Workbench de Escrita Acadêmica com IA</h1>
+            <p class="mt-2 text-lg text-slate-600">Seu guia interativo para redigir artigos de alto impacto, do planejamento à formatação.</p>
+        </header>
+
+        <div class="lg:flex lg:space-x-8">
+            <!-- Sidebar Navigation -->
+            <aside class="lg:w-1/4 lg:sticky top-8 self-start mb-8 lg:mb-0">
+                <nav class="flex flex-col space-y-2">
+                    <a href="#inicio" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Início</a>
+                    <a href="#fase1" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 1: Planejamento</a>
+                    <a href="#fase2" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 2: Setup da IA</a>
+                    <a href="#fase2-5" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 2.5: Pesquisa Teórica</a>
+                    <a href="#fase3" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 3: Redação Assistida</a>
+                    <a href="#fase3-5" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 3.5: Estruturação</a>
+                    <a href="#fase4" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 4: Formatação ABNT</a>
+                    <a href="#fase5" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 5: Refinamento Ético</a>
+                    <a href="#fase6" class="nav-link text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-md transition-colors duration-200">Fase 6: Finalização</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 space-y-16">
+                <!-- Seção Início -->
+                <section id="inicio" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Bem-vindo ao seu Assistente de Pesquisa</h2>
+                    <p class="text-slate-600 mb-6">Esta ferramenta foi projetada para transformar a maneira como você escreve artigos acadêmicos. Baseada em uma metodologia sólida, ela integra o poder da Inteligência Artificial ao seu processo de pesquisa, não para substituir seu pensamento crítico, mas para potencializá-lo. Navegue pelas fases na barra lateral para explorar cada etapa, desde a concepção da ideia até o refinamento final do seu texto.</p>
+                    
+                    <div class="mt-8 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">✨ Ferramenta: Gerador de Títulos Acadêmicos</h3>
+                        <p class="text-slate-500 mb-4">Comece com o pé direito. Insira sua ideia ou palavras-chave para gerar sugestões de títulos impactantes.</p>
+                        <textarea id="titleIdeaInput" class="w-full p-2 border border-slate-300 rounded-md" rows="3" placeholder="Ex: uso de IA para fiscalizar licitações e combater conluios..."></textarea>
+                        <button id="generateTitleBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Gerar Títulos</button>
+                        <div id="titleResult" class="gemini-output"></div>
+                    </div>
+
+                    <div class="space-y-4 mt-12">
+                        <h3 class="text-xl font-semibold mb-2">O Fluxo de Trabalho</h3>
+                        <div class="step"><span class="text-2xl mr-4">📝</span><div><h4 class="font-semibold">Fase 1: Planejamento</h4><p class="text-sm text-slate-500">Defina seu tema, problema e hipótese.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">🤖</span><div><h4 class="font-semibold">Fase 2: Setup da IA</h4><p class="text-sm text-slate-500">Instrua a IA com a persona e o contexto.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">🔍</span><div><h4 class="font-semibold">Fase 2.5: Pesquisa Teórica</h4><p class="text-sm text-slate-500">Construa seu referencial teórico e encontre lacunas.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">✍️</span><div><h4 class="font-semibold">Fase 3: Redação Assistida</h4><p class="text-sm text-slate-500">Gere rascunhos de seções do seu artigo.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">🏗️</span><div><h4 class="font-semibold">Fase 3.5: Estruturação</h4><p class="text-sm text-slate-500">Crie o esqueleto lógico do seu artigo.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">📚</span><div><h4 class="font-semibold">Fase 4: Formatação ABNT</h4><p class="text-sm text-slate-500">Garanta a conformidade técnica das normas.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">🧠</span><div><h4 class="font-semibold">Fase 5: Refinamento Ético</h4><p class="text-sm text-slate-500">"Humanize" o texto e valide o conteúdo.</p></div></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><span class="text-2xl mr-4">🏆</span><div><h4 class="font-semibold">Fase 6: Finalização</h4><p class="text-sm text-slate-500">Elabore o resumo final do seu artigo.</p></div></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 1 -->
+                <section id="fase1" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 1: Planejamento Estratégico</h2>
+                    <p class="text-slate-600 mb-6">A base de um grande artigo é uma pergunta de pesquisa clara e uma hipótese bem definida. Use a ferramenta abaixo para refinar seu tema em problemas de pesquisa concretos e gerar hipóteses iniciais.</p>
+                    <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">💡 Ferramenta: Brainstorming de Pesquisa</h3>
+                        <p class="text-slate-500 mb-4">Insira seu tema geral para gerar problemas de pesquisa e hipóteses.</p>
+                        <textarea id="themeInput" class="w-full p-2 border border-slate-300 rounded-md" placeholder="Ex: A aplicação da Inteligência Artificial no controle da administração pública pelos Tribunais de Contas."></textarea>
+                        <button id="generateProblemBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Gerar Problemas e Hipóteses</button>
+                        <div id="problemResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 2 -->
+                <section id="fase2" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 2: Setup e Contextualização da IA</h2>
+                    <p class="text-slate-600 mb-6">Para obter resultados de alta qualidade, você precisa "treinar" a IA no início de cada sessão. Isso é feito através de uma "Priming Session", onde você define a persona e as regras que ela deve seguir. Um "Dossiê do Projeto" ajuda a manter o contexto em interações longas.</p>
+                    <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">🤖 Ferramenta: Gerador de Comando Mestre (Priming)</h3>
+                        <p class="text-slate-500 mb-4">Insira sua área de estudo para criar um prompt de inicialização personalizado.</p>
+                        <input type="text" id="areaInput" class="w-full p-2 border border-slate-300 rounded-md" placeholder="Ex: Direito Administrativo e Controle Externo">
+                        <button id="generatePersonaBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Gerar Comando Mestre</button>
+                        <div id="personaResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 2.5 -->
+                <section id="fase2-5" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 2.5: Pesquisa e Referencial Teórico</h2>
+                    <p class="text-slate-600 mb-6">Um artigo de impacto se apoia em ombros de gigantes. Antes de escrever, é crucial mapear o campo teórico, identificar os autores seminais e entender o estado da arte da sua pesquisa para encontrar lacunas na literatura.</p>
+                    <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">🔍 Ferramenta: Assistente de Revisão de Literatura</h3>
+                        <p class="text-slate-500 mb-4">Insira seu tema de pesquisa para gerar um ponto de partida para seu referencial teórico.</p>
+                        <textarea id="literatureReviewInput" class="w-full p-2 border border-slate-300 rounded-md" rows="3" placeholder="Insira seu tema ou problema de pesquisa..."></textarea>
+                        <button id="generateLiteratureReviewBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Iniciar Pesquisa Teórica</button>
+                        <div id="literatureReviewResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 3 -->
+                <section id="fase3" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 3: Redação Assistida</h2>
+                    <p class="text-slate-600 mb-6">Com o planejamento e o setup concluídos, a IA pode agora atuar como sua assistente de redação ("AI Drafter"). Forneça comandos específicos e granulares para gerar rascunhos de cada seção do seu artigo.</p>
+                     <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">✍️ Ferramenta: Rascunho de Parágrafo Argumentativo</h3>
+                        <p class="text-slate-500 mb-4">Preencha os campos para gerar um parágrafo de desenvolvimento bem estruturado.</p>
+                        <input type="text" id="paragraphTopic" class="w-full p-2 border border-slate-300 rounded-md mb-2" placeholder="Tópico central do parágrafo">
+                        <input type="text" id="paragraphAuthor" class="w-full p-2 border border-slate-300 rounded-md mb-2" placeholder="Autor e ano a ser citado (ex: Bittencourt, 2024)">
+                        <input type="text" id="paragraphNextTopic" class="w-full p-2 border border-slate-300 rounded-md" placeholder="Tópico do parágrafo seguinte (para a transição)">
+                        <button id="generateParagraphBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Gerar Parágrafo</button>
+                        <div id="paragraphResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 3.5 -->
+                <section id="fase3-5" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 3.5: Estruturação do Artigo</h2>
+                    <p class="text-slate-600 mb-6">Antes de mergulhar na escrita de todos os capítulos, é fundamental ter um esqueleto lógico. Use a ferramenta abaixo para gerar um sumário provisório, que servirá como um mapa para o desenvolvimento do seu artigo.</p>
+                     <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">🏗️ Ferramenta: Gerador de Sumário Estruturado</h3>
+                        <p class="text-slate-500 mb-4">Forneça sua pergunta de pesquisa e hipótese para criar uma estrutura de tópicos para o artigo.</p>
+                        <textarea id="outlineQuestion" class="w-full p-2 border border-slate-300 rounded-md mb-2" rows="3" placeholder="Sua pergunta de pesquisa..."></textarea>
+                        <textarea id="outlineHypothesis" class="w-full p-2 border border-slate-300 rounded-md" rows="3" placeholder="Sua hipótese de trabalho..."></textarea>
+                        <button id="generateOutlineBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Gerar Sumário</button>
+                        <div id="outlineResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                 <!-- Seção Fase 4 -->
+                <section id="fase4" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 4: Formatação Técnica (ABNT)</h2>
+                    <p class="text-slate-600 mb-6">A precisão na formatação é crucial para a credibilidade acadêmica. Use a IA para aplicar as regras da ABNT de forma consistente, economizando tempo e evitando erros.</p>
+                     <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">📚 Ferramenta: Formatador de Citações ABNT</h3>
+                        <p class="text-slate-500 mb-4">Cole um parágrafo com citações informais (ex: "segundo Silva (2023, p. 15)...") e a IA irá corrigi-lo para o padrão ABNT.</p>
+                        <textarea id="citationInput" class="w-full p-2 border border-slate-300 rounded-md" rows="5" placeholder="Cole o texto aqui..."></textarea>
+                        <button id="formatCitationBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Formatar Citações</button>
+                        <div id="citationResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 5 -->
+                <section id="fase5" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 5: Refinamento Ético e "Humanização"</h2>
+                    <p class="text-slate-600 mb-6">A etapa final é sua. A IA gera um rascunho, mas a validação, o refinamento da argumentação e a garantia da originalidade são responsabilidades do pesquisador. Use a ferramenta abaixo para aplicar princípios de "humanização", melhorando a clareza, o fluxo e a força persuasiva do texto gerado pela IA.</p>
+                    <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">🧠 Ferramenta: Refinador de Texto Acadêmico</h3>
+                        <p class="text-slate-500 mb-4">Cole um trecho gerado por IA para aprimorá-lo, tornando-o mais claro, coeso e com uma voz acadêmica autêntica.</p>
+                        <textarea id="humanizeInput" class="w-full p-2 border border-slate-300 rounded-md" rows="7" placeholder="Cole o texto gerado por IA aqui..."></textarea>
+                        <button id="humanizeBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Refinar Texto</button>
+                        <div id="humanizeResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+                <!-- Seção Fase 6 -->
+                <section id="fase6" class="p-8 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-3xl font-bold text-emerald-600 mb-4">Fase 6: Finalização e Resumo</h2>
+                    <p class="text-slate-600 mb-6">O resumo (abstract) é a porta de entrada do seu artigo. Ele precisa ser conciso, informativo e preciso. Use a ferramenta abaixo para sintetizar os elementos-chave da sua pesquisa em um resumo bem estruturado.</p>
+                    <div class="mt-6 p-6 border border-slate-200 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">🏆 Ferramenta: Gerador de Resumo Acadêmico</h3>
+                        <p class="text-slate-500 mb-4">Preencha os campos abaixo para que a IA construa o resumo do seu artigo.</p>
+                        <textarea id="abstractProblem" class="w-full p-2 border border-slate-300 rounded-md mb-2" rows="2" placeholder="Problema/Contexto da Pesquisa"></textarea>
+                        <textarea id="abstractObjective" class="w-full p-2 border border-slate-300 rounded-md mb-2" rows="2" placeholder="Objetivo(s) Principal(is)"></textarea>
+                        <textarea id="abstractMethodology" class="w-full p-2 border border-slate-300 rounded-md mb-2" rows="2" placeholder="Metodologia Utilizada"></textarea>
+                        <textarea id="abstractResults" class="w-full p-2 border border-slate-300 rounded-md" rows="3" placeholder="Principais Resultados e Conclusões"></textarea>
+                        <button id="generateAbstractBtn" class="mt-4 px-6 py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors">Gerar Resumo</button>
+                        <div id="abstractResult" class="gemini-output"></div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Navigation Logic ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Gemini API Logic ---
+            const apiKey = ""; // API key is handled by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            async function callGemini(prompt, resultElement) {
+                resultElement.textContent = 'Gerando...';
+                try {
+                    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`API error: ${response.statusText}`);
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        resultElement.textContent = candidate.content.parts[0].text;
+                    } else {
+                        throw new Error('Resposta da API inválida ou vazia.');
+                    }
+                } catch (error) {
+                    console.error("Error calling Gemini API:", error);
+                    resultElement.textContent = `Erro ao gerar conteúdo: ${error.message}. Tente novamente.`;
+                }
+            }
+
+            // --- Event Listeners for Gemini Features ---
+            document.getElementById('generateTitleBtn').addEventListener('click', () => {
+                const idea = document.getElementById('titleIdeaInput').value;
+                if (!idea) { alert('Por favor, insira sua ideia de pesquisa.'); return; }
+                const prompt = `Aja como um editor acadêmico experiente. Com base na seguinte ideia de pesquisa, gere 5 sugestões de títulos para um artigo científico. Os títulos devem ser claros, concisos, atrativos e refletir o rigor acadêmico.\n\nIdeia de Pesquisa: "${idea}"`;
+                callGemini(prompt, document.getElementById('titleResult'));
+            });
+
+            document.getElementById('generateProblemBtn').addEventListener('click', () => {
+                const theme = document.getElementById('themeInput').value;
+                if (!theme) { alert('Por favor, insira um tema.'); return; }
+                const prompt = `Aja como um orientador de pesquisa sênior. Para o tema "${theme}", gere:\n1. Três problemas de pesquisa em formato de pergunta, que sejam específicos e originais.\n2. Para cada problema, formule uma hipótese de trabalho em formato de afirmação.`;
+                callGemini(prompt, document.getElementById('problemResult'));
+            });
+
+            document.getElementById('generatePersonaBtn').addEventListener('click', () => {
+                const area = document.getElementById('areaInput').value;
+                if (!area) { alert('Por favor, insira uma área de estudo.'); return; }
+                const prompt = `Crie um "Comando Mestre" detalhado para configurar uma IA como assistente de pesquisa na área de "${area}". O comando deve instruir a IA a atuar como especialista e editor, seguindo princípios de clareza, rigor analítico e tom formal. Inclua regras explícitas para seguir as normas da ABNT (NBR 10520:2023 para citações e NBR 6023:2018 para referências). O resultado deve ser um texto pronto para copiar e colar.`;
+                callGemini(prompt, document.getElementById('personaResult'));
+            });
+            
+            document.getElementById('generateLiteratureReviewBtn').addEventListener('click', () => {
+                const topic = document.getElementById('literatureReviewInput').value;
+                if (!topic) { alert('Por favor, insira um tema para a pesquisa.'); return; }
+                const prompt = `Aja como um pesquisador-bibliotecário sênior e especialista no tema "${topic}". Realize uma análise inicial da literatura sobre este tópico e apresente os resultados de forma estruturada:\n\n1.  **Autores Seminais:** Liste de 3 a 5 autores considerados fundamentais para o estudo deste tema e explique brevemente a contribuição de cada um.\n2.  **Conceitos-Chave:** Identifique os 4 conceitos teóricos mais importantes que um pesquisador deve dominar para investigar este assunto.\n3.  **Estado da Arte e Lacunas:** Apresente um breve parágrafo resumindo o debate atual sobre o tema e sugira uma possível lacuna na literatura que um novo artigo poderia explorar.\n\nFormate a resposta usando Markdown para clareza.`;
+                callGemini(prompt, document.getElementById('literatureReviewResult'));
+            });
+
+            document.getElementById('generateParagraphBtn').addEventListener('click', () => {
+                const topic = document.getElementById('paragraphTopic').value;
+                const author = document.getElementById('paragraphAuthor').value;
+                const nextTopic = document.getElementById('paragraphNextTopic').value;
+                if (!topic || !author || !nextTopic) { alert('Por favor, preencha todos os campos.'); return; }
+                const prompt = `Aja como um escritor acadêmico. Redija um parágrafo desenvolvendo o tópico "${topic}". Incorpore uma citação indireta de ${author}. Conclua com uma frase de transição para o próximo tópico: "${nextTopic}". O parágrafo deve ter entre 50 e 90 palavras e tom formal.`;
+                callGemini(prompt, document.getElementById('paragraphResult'));
+            });
+
+            document.getElementById('generateOutlineBtn').addEventListener('click', () => {
+                const question = document.getElementById('outlineQuestion').value;
+                const hypothesis = document.getElementById('outlineHypothesis').value;
+                if (!question || !hypothesis) { alert('Por favor, preencha a pergunta e a hipótese.'); return; }
+                const prompt = `Aja como um pesquisador experiente. Crie um sumário provisório (estrutura de tópicos) para um artigo acadêmico baseado na seguinte pergunta de pesquisa e hipótese:\n\nPergunta: "${question}"\n\nHipótese: "${hypothesis}"\n\nA estrutura deve incluir seções lógicas como Introdução, Desenvolvimento (dividido em 2 a 4 capítulos conceituais/analíticos) e Conclusão.`;
+                callGemini(prompt, document.getElementById('outlineResult'));
+            });
+
+            document.getElementById('formatCitationBtn').addEventListener('click', () => {
+                const text = document.getElementById('citationInput').value;
+                if (!text) { alert('Por favor, insira um texto.'); return; }
+                const prompt = `Aja como um editor técnico especialista em ABNT. Revise o texto a seguir e formate TODAS as citações para o padrão ABNT NBR 10520:2023. Não altere o conteúdo, apenas a formatação das citações.\n\nTexto: "${text}"`;
+                callGemini(prompt, document.getElementById('citationResult'));
+            });
+
+            document.getElementById('humanizeBtn').addEventListener('click', () => {
+                const text = document.getElementById('humanizeInput').value;
+                if (!text) { alert('Por favor, insira um texto.'); return; }
+                const prompt = `Atue como um editor acadêmico sênior. Reescreva o texto a seguir para aprimorar sua clareza, precisão e fluidez, aplicando uma voz acadêmica mais humana e persuasiva. Fortaleça a estrutura lógica e as transições entre as ideias. O objetivo é refinar o texto, não simplesmente parafraseá-lo.\n\nTexto original:\n"${text}"`;
+                callGemini(prompt, document.getElementById('humanizeResult'));
+            });
+
+            document.getElementById('generateAbstractBtn').addEventListener('click', () => {
+                const problem = document.getElementById('abstractProblem').value;
+                const objective = document.getElementById('abstractObjective').value;
+                const methodology = document.getElementById('abstractMethodology').value;
+                const results = document.getElementById('abstractResults').value;
+                if (!problem || !objective || !methodology || !results) { alert('Por favor, preencha todos os campos para gerar o resumo.'); return; }
+                const prompt = `Aja como um pesquisador e redator acadêmico. Com base nos seguintes elementos, redija um resumo (abstract) coeso e formal para um artigo científico, em um único parágrafo, com aproximadamente 250 palavras:\n\n- Contexto/Problema: ${problem}\n- Objetivo(s): ${objective}\n- Metodologia: ${methodology}\n- Resultados/Conclusões: ${results}\n\nO texto final deve ser fluido, conectando essas partes de forma lógica.`;
+                callGemini(prompt, document.getElementById('abstractResult'));
+            });
+        });
+    </script>
+</body>
+</html>
+
